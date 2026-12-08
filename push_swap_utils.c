@@ -6,7 +6,7 @@
 /*   By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:55:19 by joaocast          #+#    #+#             */
-/*   Updated: 2026/12/07 13:29:03 by joaocast         ###   ########.fr       */
+/*   Updated: 2026/12/08 12:12:14 by joaocast         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ int	ft_atoi(const char *nptr)
 	}
 	return (result * signal);
 }
+
 t_stack	*ft_lstnew(int value)
 {
 	t_stack	*node;
@@ -46,6 +47,7 @@ t_stack	*ft_lstnew(int value)
 	node->next = NULL;
 	return (node);
 }
+
 t_stack	*ft_lstlast(t_stack *lst)
 {
 	if (!lst)
@@ -54,6 +56,7 @@ t_stack	*ft_lstlast(t_stack *lst)
 		lst = lst->next;
 	return (lst);
 }
+
 void	ft_lstadd_back(t_stack **lst, t_stack *new)
 {
 	if (!lst || !new)
@@ -63,6 +66,7 @@ void	ft_lstadd_back(t_stack **lst, t_stack *new)
 	else
 		ft_lstlast(*lst)->next = new;
 }
+
 void	free_stack(t_stack *stack)
 {
 	t_stack	*next;
@@ -73,4 +77,10 @@ void	free_stack(t_stack *stack)
 		free(stack);
 		stack = next;
 	}
+}
+
+int print_error()
+{
+	printf("%s", "Error\n");
+	return (1);
 }

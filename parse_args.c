@@ -6,16 +6,16 @@
 /*   By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 10:33:16 by joaocast          #+#    #+#             */
-/*   Updated: 2026/12/07 13:32:13 by joaocast         ###   ########.fr       */
+/*   Updated: 2026/12/08 10:53:51 by joaocast         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int parse_args(t_stack **a, char *args)
+int	parse_args(t_stack **a, char *args)
 {
-	t_stack *node;
-	int 	content;
+	t_stack	*node;
+	int		content;
 
 	if (check_if_number(args))
 		return (1);
@@ -27,7 +27,7 @@ int parse_args(t_stack **a, char *args)
 	return (0);
 }
 
-int check_if_number(char *args)
+int	check_if_number(char *args)
 {
 	int	i;
 
