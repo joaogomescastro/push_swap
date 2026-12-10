@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lucienne <lucienne@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:54:55 by joaocast          #+#    #+#             */
-/*   Updated: 2026/12/08 17:58:31 by joaocast         ###   ########.fr       */
+/*   Updated: 2026/12/09 12:39:11 by lucienne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@
 # include <stdio.h>
 # include <unistd.h>
 # include <limits.h>
-# include "ft_printf/ft_printf.h"
 
 typedef struct s_stack
 {
@@ -30,6 +29,7 @@ int		ft_atoi(const char *nptr);
 char	**split(const char *s);
 
 int 	print_error();
+int		simple(t_stack **a, t_stack **b);
 int		check_doubles(t_stack *a);
 int		parse_args(t_stack **a, char *args);
 int		check_if_number(char *args);

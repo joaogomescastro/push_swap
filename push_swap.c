@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lucienne <lucienne@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:56:04 by joaocast          #+#    #+#             */
-/*   Updated: 2026/12/08 13:50:12 by joaocast         ###   ########.fr       */
+/*   Updated: 2026/12/09 12:40:16 by lucienne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,8 @@ int	main(int ac, char *av[])
 	if (fill_stack(&a, ac, av))
 		return (0);
 	printf("%f\n", disorder(a));
+	if(simple(&a, &b))
+		printf("%s", "Error in simple");
 	print_stack(a);
 	free_stack(a);
 	free_stack(b);
