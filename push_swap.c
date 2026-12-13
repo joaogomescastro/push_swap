@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lucienne <lucienne@student.42.fr>          +#+  +:+       +#+        */
+/*   By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:56:04 by joaocast          #+#    #+#             */
-/*   Updated: 2026/12/09 12:40:16 by lucienne         ###   ########.fr       */
+/*   Updated: 2026/12/13 11:42:36 by joaocast         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,14 +27,16 @@ static void	free_split(char **arr)
 	free(arr);
 }
 
-static void	print_stack(t_stack *stack)
-{
-	while (stack)
-	{
-		printf("%d\n", stack->value);
-		stack = stack->next;
-	}
-}
+// static void	print_stack(t_stack *stack)
+// {
+// 	write(1, "\nstack\n", 10);
+// 	while (stack)
+// 	{
+// 		printf("%d\n", stack->value);
+// 		stack = stack->next;
+// 	}
+// }
+
 int	fill_stack(t_stack	**a, int ac, char **args)
 {
 	char	**arr;
@@ -65,18 +67,27 @@ int	main(int ac, char *av[])
 {
 	t_stack	*a;
 	t_stack	*b;
+	int strategy;
 
 	if (ac < 2)
 		return (0);
 	a = NULL;
 	b = NULL;
+	strategy = get_strategy(av[1]);
+	if (strategy)
+	{
+		ac--;
+		av++;
+	}
 	if (fill_stack(&a, ac, av))
+	{
+		free_stack(a);
 		return (0);
-	printf("%f\n", disorder(a));
-	if(simple(&a, &b))
-		printf("%s", "Error in simple");
-	print_stack(a);
+	}
+	// printf("%f\n", disorder(a));
+	run_strategy(strategy, &a, &b);
+	// print_stack(a);
+	// print_stack(b);
 	free_stack(a);
 	free_stack(b);
-	return (0);
 }

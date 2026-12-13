@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: lucienne <lucienne@student.42.fr>          +#+  +:+       +#+         #
+#    By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/30 12:06:32 by joaocast          #+#    #+#              #
-#    Updated: 2026/12/09 11:25:18 by lucienne         ###   ########.fr        #
+#    Updated: 2026/12/13 11:10:14 by joaocast         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,7 +22,14 @@ SRCS	= push_swap.c \
 		  push_swap_utils.c \
 		  check_doubles.c \
 		  disorder.c \
-		  simple.c
+		  simple.c \
+		  push_functions.c \
+		  rotate_functions.c \
+		  rank.c \
+		  medium.c \
+		  complex.c \
+		  adaptive.c \
+		  flags.c
 
 OBJS	= $(SRCS:.c=.o)
 

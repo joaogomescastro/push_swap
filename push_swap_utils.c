@@ -6,17 +6,17 @@
 /*   By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 11:55:19 by joaocast          #+#    #+#             */
-/*   Updated: 2026/12/08 12:12:14 by joaocast         ###   ########.fr       */
+/*   Updated: 2026/12/13 11:38:25 by joaocast         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_atoi(const char *nptr)
+long	ft_atol(const char *nptr)
 {
 	int	i;
-	int	result;
-	int	signal;
+	long	result;
+	long	signal;
 
 	result = 0;
 	i = 0;
@@ -79,8 +79,8 @@ void	free_stack(t_stack *stack)
 	}
 }
 
-int print_error()
+int print_error(void)
 {
-	printf("%s", "Error\n");
+	write(2, "Error\n", 6);
 	return (1);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lucienne <lucienne@student.42.fr>          +#+  +:+       +#+        */
+/*   By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 10:54:55 by joaocast          #+#    #+#             */
-/*   Updated: 2026/12/09 12:39:11 by lucienne         ###   ########.fr       */
+/*   Updated: 2026/12/13 11:38:37 by joaocast         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,18 +25,30 @@ typedef struct s_stack
 	struct s_stack	*next;
 }	t_stack;
 
-int		ft_atoi(const char *nptr);
-char	**split(const char *s);
-
-int 	print_error();
-int		simple(t_stack **a, t_stack **b);
-int		check_doubles(t_stack *a);
-int		parse_args(t_stack **a, char *args);
-int		check_if_number(char *args);
+t_stack	*ra(t_stack *a);
+t_stack	*rra(t_stack *a);
+t_stack	*rb(t_stack *b);
+t_stack	*rrb(t_stack *b);
+int 	print_error(void);
 t_stack	*ft_lstnew(int value);
-t_stack	*ft_lstlast(t_stack *lst);
-void	ft_lstadd_back(t_stack **lst, t_stack *new);
-void	free_stack(t_stack *stack);
+char	**split(const char *s);
+int		count_nodes(t_stack *a);
 double	disorder(t_stack	*a);
+void	add_rank(t_stack	*a);
+int		get_strategy(char *arg);
+t_stack	*ft_lstlast(t_stack *lst);
+int		check_doubles(t_stack *a);
+long	ft_atol(const char *nptr);
+void	free_stack(t_stack *stack);
+int		check_if_number(char *args);
+void	pb(t_stack **a, t_stack **b);
+void	pa(t_stack **a, t_stack **b);
+void	simple(t_stack **a, t_stack **b);
+void	medium(t_stack **a, t_stack **b);
+void	complex(t_stack **a, t_stack **b);
+void	adaptive(t_stack **a, t_stack **b);
+int		parse_args(t_stack **a, char *args);
+void	ft_lstadd_back(t_stack **lst, t_stack *new);
+void	run_strategy(int strategy, t_stack **a, t_stack **b);
 
 #endif

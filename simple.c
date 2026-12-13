@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   simple.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lucienne <lucienne@student.42.fr>          +#+  +:+       +#+        */
+/*   By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:12:13 by joaocast          #+#    #+#             */
-/*   Updated: 2026/12/09 12:38:30 by lucienne         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:44:36 by joaocast         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,63 +27,6 @@ static int min(t_stack *a)
 	}
 	return(min);
 }
-static t_stack *ra(t_stack *a)
-{
-	t_stack *first;
-	t_stack	*last;
-
-	if (!a || !a->next)
-		return (a);
-	first = a;
-	a = a->next;
-	last = a;
-	while (last->next)
-		last = last->next;
-	first->next = NULL;
-	last->next = first;
-	write(1, "ra\n", 3);
-	return (a);
-}
-static t_stack *rra(t_stack *a)
-{
-	t_stack	*prev;
-	t_stack	*last;
-
-	if (!a || !a->next)
-		return (a);
-	prev = a;
-	while (prev->next->next)
-		prev = prev->next;
-	last = prev->next;
-	prev->next = NULL;
-	last->next = a;
-	write(1, "rra\n", 4);
-	return (last);
-}
-
-void pa(t_stack **a, t_stack **b)
-{
-	t_stack *temp;
-
-	if (!a || !b || !*b)
-		return ;
-	temp = *b;
-	*b = (*b)->next;
-	temp->next = *a;
-	*a = temp;
-}
-
-void pb(t_stack **a, t_stack **b)
-{
-	t_stack *temp;
-
-	if (!a || !b || !*a)
-		return ;
-	temp = *a;
-	*a = (*a)->next;
-	temp->next = *b;
-	*b = temp;
-}
 
 int min_count(t_stack *a)
 {
@@ -103,10 +46,8 @@ int min_count(t_stack *a)
 		len++;
 		a = a->next;
 	}
-	while(a2)
+	while(a2 && a2->value != min_val)
 	{
-		if (a2->value == min_val)
-			break ;
 		count++;
 		a2 = a2->next;
 	}
@@ -114,7 +55,8 @@ int min_count(t_stack *a)
 		return (1); //returns 1 if "min" is in the second half
 	return(0);
 }
-int simple(t_stack **a, t_stack **b)
+
+void simple(t_stack **a, t_stack **b)
 {
 	while(disorder(*a))
 	{
@@ -131,13 +73,10 @@ int simple(t_stack **a, t_stack **b)
 		if (disorder(*a))
 		{
 			pb(a, b);
-			write(1, "pb\n", 3);
 		}
 	}
 	while(*b)
 	{
 		pa(a, b);
-		write(1, "pa\n", 3);
 	}
-	return(0);
 }
