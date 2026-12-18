@@ -6,7 +6,7 @@
 /*   By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:12:13 by joaocast          #+#    #+#             */
-/*   Updated: 2026/12/13 10:44:36 by joaocast         ###   ########.fr       */
+/*   Updated: 2026/12/18 15:02:46 by joaocast         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,27 +56,27 @@ int min_count(t_stack *a)
 	return(0);
 }
 
-void simple(t_stack **a, t_stack **b)
+void simple(t_stack **a, t_stack **b, t_bench *bench)
 {
 	while(disorder(*a))
 	{
 		if (!min_count(*a))
 		{
 			while ((*a)->value != min(*a))
-				*a = ra(*a);
+				*a = ra(*a, bench);
 		}
 		else
 		{
 			while ((*a)->value != min(*a))
-				*a = rra(*a);
+				*a = rra(*a, bench);
 		}
 		if (disorder(*a))
 		{
-			pb(a, b);
+			pb(a, b, bench);
 		}
 	}
 	while(*b)
 	{
-		pa(a, b);
+		pa(a, b, bench);
 	}
 }

@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   rotate_funtions.c                                  :+:      :+:    :+:   */
+/*   rotate_functions.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:01:24 by joaocast          #+#    #+#             */
-/*   Updated: 2026/12/11 16:24:11 by joaocast         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:13:31 by joaocast         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_stack	*rra(t_stack *a)
+t_stack	*rra(t_stack *a, t_bench *bench)
 {
 	t_stack	*prev;
 	t_stack	*last;
@@ -26,10 +26,12 @@ t_stack	*rra(t_stack *a)
 	prev->next = NULL;
 	last->next = a;
 	write(1, "rra\n", 4);
+	bench->rra++;
+	bench->total++;
 	return (last);
 }
 
-t_stack	*ra(t_stack *a)
+t_stack	*ra(t_stack *a, t_bench *bench)
 {
 	t_stack *first;
 	t_stack	*last;
@@ -44,10 +46,12 @@ t_stack	*ra(t_stack *a)
 	first->next = NULL;
 	last->next = first;
 	write(1, "ra\n", 3);
+	bench->ra++;
+	bench->total++;
 	return (a);
 }
 
-t_stack	*rb(t_stack *b)
+t_stack	*rb(t_stack *b, t_bench *bench)
 {
 	t_stack *first;
 	t_stack	*last;
@@ -62,10 +66,12 @@ t_stack	*rb(t_stack *b)
 	first->next = NULL;
 	last->next = first;
 	write(1, "rb\n", 3);
+	bench->rb++;
+	bench->total++;
 	return (b);
 }
 
-t_stack	*rrb(t_stack *b)
+t_stack	*rrb(t_stack *b, t_bench *bench)
 {
 	t_stack	*prev;
 	t_stack	*last;
@@ -79,5 +85,7 @@ t_stack	*rrb(t_stack *b)
 	prev->next = NULL;
 	last->next = b;
 	write(1, "rrb\n", 4);
+	bench->rrb++;
+	bench->total++;
 	return (last);
 }

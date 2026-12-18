@@ -6,24 +6,27 @@
 /*   By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 10:29:43 by joaocast          #+#    #+#             */
-/*   Updated: 2026/12/13 12:06:31 by joaocast         ###   ########.fr       */
+/*   Updated: 2026/12/18 16:52:59 by joaocast         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void adaptive(t_stack **a, t_stack **b)
+void adaptive(t_stack **a, t_stack **b, t_bench *bench)
 {
-	if (disorder(*a) < 0.2)
+	if (bench->disorder < 0.2)
 	{
-		simple(a, b);
+		bench->strategy = "simple";
+		simple(a, b, bench);
 	}
-	else if (disorder(*a) < 0.5)
+	else if (bench->disorder < 0.5)
 	{
-		medium(a, b);
+		bench->strategy = "medium";
+		medium(a, b, bench);
 	}
 	else
 	{
-		complex(a, b);
+		bench->strategy = "complex";
+		complex(a, b, bench);
 	}
 }

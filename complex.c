@@ -6,13 +6,13 @@
 /*   By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 10:01:19 by joaocast          #+#    #+#             */
-/*   Updated: 2026/12/13 11:22:12 by joaocast         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:11:51 by joaocast         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void complex(t_stack **a, t_stack **b)
+void complex(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int i;
 	int n;
@@ -29,13 +29,13 @@ void complex(t_stack **a, t_stack **b)
 		while (i < n)
 		{
 			if (((*a)->index >> bits) & 1)
-				*a = ra(*a);
+				*a = ra(*a, bench);
 			else
-				pb(a, b);
+				pb(a, b, bench);
 			i++;
 		}
 		while (*b)
-			pa(a, b);
+			pa(a, b, bench);
 		bits++;
 	}
 }

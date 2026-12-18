@@ -6,7 +6,7 @@
 /*   By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 08:54:27 by joaocast          #+#    #+#             */
-/*   Updated: 2026/12/13 11:09:59 by joaocast         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:14:20 by joaocast         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ char	**split(const char *s)
 		return (NULL);
 	i = 0;
 	while (*s)
-	{int		ft_strcmp(char *s1, char *s2);
+	{
 		while (*s == ' ')
 			s++;
 		if (*s)

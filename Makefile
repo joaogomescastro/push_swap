@@ -6,7 +6,7 @@
 #    By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/30 12:06:32 by joaocast          #+#    #+#              #
-#    Updated: 2026/12/13 11:10:14 by joaocast         ###   ########.fr        #
+#    Updated: 2026/12/18 15:40:58 by joaocast         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -29,7 +29,8 @@ SRCS	= push_swap.c \
 		  medium.c \
 		  complex.c \
 		  adaptive.c \
-		  flags.c
+		  flags.c \
+		  bench.c
 
 OBJS	= $(SRCS:.c=.o)
 

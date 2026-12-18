@@ -6,13 +6,13 @@
 /*   By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:15:03 by joaocast          #+#    #+#             */
-/*   Updated: 2026/12/12 12:34:36 by joaocast         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:13:50 by joaocast         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	pa(t_stack **a, t_stack **b)
+void	pa(t_stack **a, t_stack **b, t_bench *bench)
 {
 	t_stack *temp;
 
@@ -23,9 +23,11 @@ void	pa(t_stack **a, t_stack **b)
 	temp->next = *a;
 	*a = temp;
 	write(1, "pa\n", 3);
+	bench->pa += 1;
+	bench->total++;
 }
 
-void	pb(t_stack **a, t_stack **b)
+void	pb(t_stack **a, t_stack **b, t_bench *bench)
 {
 	t_stack *temp;
 
@@ -36,4 +38,6 @@ void	pb(t_stack **a, t_stack **b)
 	temp->next = *b;
 	*b = temp;
 	write(1, "pb\n", 3);
+	bench->pb += 1;
+	bench->total++;
 }

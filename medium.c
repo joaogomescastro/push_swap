@@ -6,7 +6,7 @@
 /*   By: joaocast <joaocast@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 11:43:00 by joaocast          #+#    #+#             */
-/*   Updated: 2026/12/13 12:07:35 by joaocast         ###   ########.fr       */
+/*   Updated: 2026/12/18 15:03:16 by joaocast         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ int	count_nodes(t_stack *a)
 	return (i);
 }
 
-static void	push_back(t_stack **a, t_stack **b)
+static void	push_back(t_stack **a, t_stack **b, t_bench *bench)
 {
     int	n;
     int	pos;
@@ -59,15 +59,15 @@ static void	push_back(t_stack **a, t_stack **b)
         while ((*b)->index != n - 1)
         {
             if (pos <= n / 2)
-                *b = rb(*b);
+                *b = rb(*b, bench);
             else
-                *b = rrb(*b);
+                *b = rrb(*b, bench);
         }
-        pa(a, b);
+        pa(a, b, bench);
     }
 }
 
-void medium(t_stack **a, t_stack **b)
+void medium(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int i;
 	int	n;
@@ -83,13 +83,13 @@ void medium(t_stack **a, t_stack **b)
 	{
 		if ((*a)->index <= i + range)
 		{
-			pb(a, b);
+			pb(a, b, bench);
 			if((*b)->index <= i)
-				*b = rb(*b);
+				*b = rb(*b, bench);
 			i++;
 		}
 		else
-			*a = ra(*a);
+			*a = ra(*a, bench);
 	}
-	push_back(a, b);
+	push_back(a, b, bench);
 }
